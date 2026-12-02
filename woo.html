@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html>
+
+<head>
+    <title>Curses</title>
+
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            background-color: rgb(164, 78, 101);
+            text-align: center;
+            color: #570000;
+        }
+
+        h1 {
+            color: rgb(152, 20, 20);
+        }
+
+        #Grades {
+            width: 420px;
+            border: 3px solid rgb(156, 0, 0);
+            border-radius: 12px;
+            background-color: rgb(167, 97, 97);
+            margin: 20px auto;
+            padding: 15px;
+        }
+
+        .zone {
+            border: 2px solid rgb(139, 46, 46);
+            border-radius: 8px;
+            margin: 10px;
+            padding: 12px;
+            background-color: #c20c0c;
+            text-align: left;
+        }
+
+        .Curse {
+            font-weight: bold;
+            color: darkorange;
+        }
+
+        button {
+            background-color: rgb(100, 13, 0);
+            color: white;
+            border: none;
+            border-radius: 20px;
+            padding: 10px 22px;
+            cursor: pointer;
+            font-weight: bold;
+        }
+
+        #output {
+            width: 420px;
+            border: 2px dashed rgb(255, 40, 80);
+            border-radius: 10px;
+            background-color: #d32953;
+            margin: 20px auto;
+            padding: 12px;
+            text-align: left;
+        }
+    </style>
+</head>
+
+<body>
+
+    <h1>Curses</h1>
+
+    <div id="Grades">
+
+        <div class="zone" id="DemonDogsZone">
+            <h2>Fushiguro Megumi Zone</h2>
+            <p>Curse: <span class="Curse">Demon Dogs</span></p>
+        </div>
+
+        <div class="zone" id="KingOfCursesZone">
+            <h2>Itadori Yuji (MC) Zone</h2>
+            <p>Curse: <span class="Curse">Ryomen Sukuna</span></p>
+        </div>
+
+        <div class="zone" id="DomainZone">
+            <h2>Satoru Gojo Zone</h2>
+            <p>Curse: <span class="Curse">Domain Expansion: Infinite Void</span></p>
+        </div>
+
+    </div>
+
+    <button onclick="ExorciseCurses()">Manage Zoo</button>
+
+    <div id="output">
+        Zoo information will appear here.
+    </div>
+
+    <script>
+        function ExorciseCurses() {
+
+            let Grades = document.getElementById("Grades");
+
+            let DemonDogsZone = document.getElementById("DemonDogsZone");
+            let KingOfCursesZone = document.getElementById("KingOfCursesZone");
+            let DomainZone = document.getElementById("DomainZone");
+
+            let output = document.getElementById("output");
+
+            let parentNodeName = DemonDogsZone.parentNode.id;
+
+            let firstChildZone = Grades.children[0].id;
+            let secondChildZone = Grades.children[1].id;
+
+            let nextSiblingZone = DemonDogsZone.nextElementSibling.id;
+            let previousSiblingZone = DomainZone.previousElementSibling.id;
+
+            let elementNodeType = DemonDogsZone.nodeType;
+            let textNodeType = DemonDogsZone.firstChild.nodeType;
+
+            DemonDogsZone.style.backgroundColor = "#fff3cd";
+            KingOfCursesZone.style.backgroundColor = "#d1ecf1";
+            DomainZone.style.backgroundColor = "#f8d7da";
+
+            DemonDogsZone.querySelector("h2").innerHTML = "Updated Megumi Zone";
+            KingOfCursesZone.querySelector("h2").innerHTML = "Updated Yuji Zone";
+            DomainZone.querySelector("h2").innerHTML = "Updated Gojo Zone";
+
+            output.innerHTML =
+                "<strong>the universe of curse:</strong><br>" +
+                "Parent of Demon Dogs Zone: " + parentNodeName + "<br>" +
+                "First child of Grades: " + firstChildZone + "<br>" +
+                "Second child of Grades: " + secondChildZone + "<br><br>" +
+
+                "<strong>Sibling Node Information:</strong><br>" +
+                "Next sibling of Demon Dogs Zone: " + nextSiblingZone + "<br>" +
+                "Previous sibling of Domain Zone: " + previousSiblingZone + "<br><br>" +
+
+                "<strong>Types of Nodes:</strong><br>" +
+                "Demon Dogs Zone element node type: " + elementNodeType + "<br>" +
+                "Demon Dogs Zone first child node type: " + textNodeType;
+        }
+    </script>
+
+</body>
+
+</html>
