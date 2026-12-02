@@ -53,7 +53,36 @@
             </div>
         </div>
         <script>
-            var songs = ["payphone", "stay", "stereo hearts", "sea of thieves", "boom padi dese", "i'm still standing"]
+            var songs = ["payphone", "stay", "stereo hearts", "sea of thieves", "boom padi dese", "i'm still standing", "majja ni life"];
+            var plays = [21, 28, 97, 63, 85, 54, 268];
+
+            document.getElementById("nameresult").innerHTML = "Songs: " + songs;
+            document.getElementById("countresult").innerHTML = "Plays: " + plays;
+            document.getElementById("labelresult").innerHTML = "press the button above!";
+
+            function sortAZ() {
+                songs.sort();
+                document.getElementById("nameresult").innerHTML = "A to Z: " + songs;
+            }
+            function sortZA() {
+                songs.sort();
+                songs.reverse();
+                document.getElementById("nameresult").innerHTML = "Z to A: " + songs;
+                }
+            function sortLeast() {
+                plays.sort(function (a, b) {return a - b;});
+                document.getElementById("countresult").innerHTML = "Least played first: " + plays;
+                }
+            function sortMost() {
+                plays.sort(function (a, b) {return b - a;});
+                document.getElementById("countresult").innerHTML = "Most played first: " + plays;
+            }
+            function addLabel() {
+                var LabelledPlays = plays.map(function (c) {
+                    return c + " plays"
+                });
+                document.getElementById("labelresult").innerHTML = "Labelled: " + LabelledPlays;
+                }
         </script>
     </body>
 </html>
